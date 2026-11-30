@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7dce5">
+<title>A Little Love, A Healthier You</title>
+<style>
+:root{
+  --rose:#bd718b;--deep:#814b61;--pink:#f8e4eb;--cream:#fffaf8;
+  --ink:#5c4b51;--muted:#907c83;--line:#f0d8e0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);
+  background:radial-gradient(circle at top left,#fff 0,#fff5f7 42%,#fcecf1 100%);
+  padding:18px;line-height:1.6;overflow-x:hidden
+}
+.container{max-width:570px;margin:auto}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes floatLeft{
+  0%,100%{transform:translateY(0) rotate(-15deg)}
+  50%{transform:translateY(-7px) rotate(-11deg)}
+}
+@keyframes floatRight{
+  0%,100%{transform:translateY(0) rotate(15deg)}
+  50%{transform:translateY(-7px) rotate(19deg)}
+}
+@keyframes softBeat{
+  0%,100%{transform:scale(1)}
+  18%{transform:scale(1.18)}
+  34%{transform:scale(1.03)}
+  50%{transform:scale(1.12)}
+  70%{transform:scale(1)}
+}
+@keyframes twinkleHeart{
+  0%,100%{opacity:.45;transform:translateY(0) scale(.95)}
+  50%{opacity:1;transform:translateY(-3px) scale(1.15)}
+}
+@keyframes popCheck{
+  0%{transform:scale(.85)}
+  55%{transform:scale(1.22)}
+  100%{transform:scale(1)}
+}
+@keyframes miniHeartRise{
+  0%{opacity:0;transform:translate(-50%,0) scale(.7)}
+  25%{opacity:.95}
+  100%{opacity:0;transform:translate(-50%,-34px) scale(1.15)}
+}
+
+.hero{
+  position:relative;overflow:hidden;text-align:center;padding:34px 20px 30px;
+  border:1px solid #f3d5df;border-radius:28px;
+  background:linear-gradient(145deg,#fff9fb,#f6dce5);
+  box-shadow:0 12px 35px #b76e8620;margin-bottom:17px;
+  animation:fadeUp .7s cubic-bezier(.22,1,.36,1) both
+}
+.hero:before,.hero:after{content:"♡";position:absolute;color:#e6b5c5;font-size:52px;opacity:.55;pointer-events:none}
+.hero:before{top:8px;left:15px;animation:floatLeft 4.8s ease-in-out infinite}
+.hero:after{bottom:4px;right:18px;animation:floatRight 5.4s ease-in-out infinite}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:700}
+h1{font-family:Georgia,serif;font-weight:500;font-size:29px;line-height:1.2;color:var(--deep);margin:10px 0}
+.hero p{font-size:13px;color:#866875;max-width:350px;margin:auto}
+.heartline{color:var(--rose);margin-top:14px;display:flex;justify-content:center;gap:10px}
+.heartline span{display:inline-block;animation:twinkleHeart 2.8s ease-in-out infinite}
+.heartline span:nth-child(2){animation-delay:.45s}
+.heartline span:nth-child(3){animation-delay:.9s}
+
+.intro,.meal,.water,.alternatives,.love-note{
+  background:#fff;border:1px solid #f3e3e8;border-radius:19px;
+  box-shadow:0 5px 18px #8e52600c;margin-bottom:13px;
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+  animation:fadeUp .65s cubic-bezier(.22,1,.36,1) both
+}
+.intro:hover,.meal:hover,.water:hover,.alternatives:hover,.love-note:hover{
+  transform:translateY(-2px);
+  box-shadow:0 9px 24px #b76e8618;
+  border-color:#eccbd6
+}
+.intro{padding:16px;font-size:13px;animation-delay:.08s}
+.section-title{
+  font:500 20px Georgia,serif;color:var(--deep);margin:24px 4px 12px;
+  animation:fadeUp .65s cubic-bezier(.22,1,.36,1) .12s both
+}
+.meal{padding:16px}
+.meal:nth-of-type(2){animation-delay:.14s}
+.meal:nth-of-type(3){animation-delay:.18s}
+.meal:nth-of-type(4){animation-delay:.22s}
+.meal:nth-of-type(5){animation-delay:.26s}
+.meal:nth-of-type(6){animation-delay:.30s}
+.meal:nth-of-type(7){animation-delay:.34s}
+.meal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.meal h3{font-size:15px;color:var(--deep)}
+.time{font-size:11px;background:#fff0f4;color:var(--rose);padding:5px 9px;border-radius:30px;white-space:nowrap;transition:background .25s ease}
+.meal:hover .time{background:#ffe5ed}
+.meal ul,.alternatives ul{padding-left:19px;font-size:13px;line-height:1.9}
+.tip{
+  margin-top:9px;padding:9px 11px;background:#fff7f9;border-radius:12px;
+  font-size:12px;color:#866875;transition:background .25s ease
+}
+.meal:hover .tip{background:#fff2f6}
+.alternatives,.water{padding:16px;animation-delay:.36s}
+.alternatives p,.water p{font-size:13px;color:var(--muted);margin-bottom:8px}
+.water label{
+  display:flex;align-items:center;padding:7px 4px;font-size:13px;
+  border-bottom:1px dashed #f2e2e8;border-radius:8px;cursor:pointer;
+  transition:color .25s ease,background .25s ease
+}
+.water label:hover{background:#fff8fa}
+.water label:last-of-type{border:0}
+.water label.checked{color:#a88f98}
+input[type=checkbox]{
+  accent-color:var(--rose);width:16px;height:16px;margin-right:10px;cursor:pointer;
+  transition:transform .2s ease
+}
+input[type=checkbox]:checked{animation:popCheck .32s ease}
+
+.love-note{
+  position:relative;overflow:hidden;padding:19px;
+  background:linear-gradient(135deg,#fff,#fff1f5);text-align:center;
+  animation-delay:.4s
+}
+.love-note .small-heart{
+  display:inline-block;font-size:23px;color:var(--rose);cursor:pointer;
+  animation:softBeat 2.6s ease-in-out infinite;user-select:none
+}
+.love-note h3{font:500 19px Georgia,serif;color:var(--deep);margin:5px 0 8px}
+.love-note p{font:italic 14px Georgia,serif;color:#866875;line-height:1.8}
+footer{
+  text-align:center;padding:20px 8px 12px;color:#a17f8c;
+  font:italic 13px Georgia,serif;animation:fadeUp .7s ease .45s both
+}
+.floating-heart{
+  position:fixed;pointer-events:none;color:var(--rose);font-size:15px;z-index:99;
+  animation:miniHeartRise .95s ease-out forwards
+}
+@media(min-width:600px){body{padding:28px}}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main class="container">
+  <header class="hero">
+    <div class="eyebrow">A little reminder for you</div>
+    <h1>A Little Love,<br>A Healthier You</h1>
+    <p>Jaga kesehatanmu pelan-pelan, ya. Ada seseorang yang ingin kamu selalu sehat dan bahagia.</p>
+    <div class="heartline"><span>♡</span><span>♡</span><span>♡</span></div>
+  </header>
+
+  <section class="intro">
+    <strong>Untuk kamu, yang selalu ingin aku lihat tersenyum ♡</strong><br>
+    Ini panduan makan sederhana untuk membantu menjaga asupan nutrisi dan cairan setiap hari. Tidak harus sempurna atau kaku—sesuaikan dengan rasa lapar, selera, dan kondisi tubuhmu.
+  </section>
+
+  <h2 class="section-title">♡ Your Daily Meal Routine</h2>
+
+  <section class="meal">
+    <div class="meal-head"><h3>🌷 Sarapan — Awali dengan baik</h3><span class="time">07.00–08.00</span></div>
+    <ul><li>Nasi, roti gandum, atau oatmeal</li><li>Telur rebus atau telur dadar</li><li>Pepaya atau buah pilihanmu</li><li>Air putih</li></ul>
+    <div class="tip">Catatan kecil: Jangan melewatkan sarapan, ya. Perutmu juga perlu disayang. ♡</div>
+  </section>
+
+  <section class="meal">
+    <div class="meal-head"><h3>🍊 Camilan pagi — Sedikit energi</h3><span class="time">10.00</span></div>
+    <ul><li>Jambu biji, jeruk, atau pepaya</li><li>Air putih</li></ul>
+    <div class="tip">Buah kaya vitamin C membantu tubuh menyerap zat besi dari makanan nabati.</div>
+  </section>
+
+  <section class="meal">
+    <div class="meal-head"><h3>☀️ Makan siang — Isi tenaga</h3><span class="time">12.00–13.00</span></div>
+    <ul><li>Nasi</li><li>Tempe, telur, atau tahu jika suka</li><li>Bayam, brokoli, atau kangkung</li><li>Jambu biji, jeruk, atau tomat</li></ul>
+    <div class="tip">Catatan khusus: Aku tahu kamu kurang suka tahu, jadi tidak perlu dipaksakan. Pilih tempe atau telur sebagai gantinya. Yang penting kamu makan dengan nyaman. ♡</div>
+  </section>
+
+  <section class="meal">
+    <div class="meal-head"><h3>🍌 Camilan sore — Jangan lupa jeda</h3><span class="time">15.00–16.00</span></div>
+    <ul><li>Pisang atau buah lainnya</li><li>Kacang tanah sangrai atau kacang-kacangan</li><li>Air putih</li></ul>
+    <div class="tip">Jangan lupa isi tenaga, sayang. Semoga camilan kecil ini bikin soremu lebih menyenangkan. ♡</div>
+  </section>
+
+  <section class="meal">
+    <div class="meal-head"><h3>🌙 Makan malam — Tutup hari dengan baik</h3><span class="time">18.00–19.00</span></div>
+    <ul><li>Nasi atau kentang</li><li>Telur atau tempe</li><li>Sayuran sesuai selera</li><li>Air putih</li></ul>
+    <div class="tip">Makan secukupnya dan nikmati pelan-pelan. Semoga harimu terasa lebih ringan. ♡</div>
+  </section>
+
+  <section class="meal">
+    <div class="meal-head"><h3>🌸 Camilan malam — Jika masih lapar</h3><span class="time">Opsional</span></div>
+    <ul><li>Yogurt, susu, atau buah</li></ul>
+    <div class="tip">Tidak perlu makan lagi kalau sudah kenyang. Dengarkan kebutuhan tubuhmu.</div>
+  </section>
+
+  <h2 class="section-title">♡ Pilihan lauk tanpa daging</h2>
+  <section class="alternatives">
+    <p>Kalau tidak ada daging sapi, ayam, atau ikan, kamu tetap punya banyak pilihan:</p>
+    <ul><li>Telur</li><li>Tempe</li><li>Tahu (boleh dilewati kalau tidak suka)</li><li>Kacang merah, kacang hijau, atau lentil</li><li>Kacang tanah dan biji labu</li></ul>
+    <p style="margin-top:9px">Padukan sumber zat besi nabati dengan jambu biji, jeruk, tomat, atau buah kaya vitamin C.</p>
+  </section>
+
+  <h2 class="section-title">♡ Little Water Reminder</h2>
+  <section class="water">
+    <p>Centang setiap kali kamu sudah minum air:</p>
+    <label><input type="checkbox"> Setelah bangun tidur</label>
+    <label><input type="checkbox"> Setelah sarapan</label>
+    <label><input type="checkbox"> Menjelang siang</label>
+    <label><input type="checkbox"> Setelah makan siang</label>
+    <label><input type="checkbox"> Sore hari</label>
+    <label><input type="checkbox"> Setelah makan malam</label>
+    <label><input type="checkbox"> Sebelum tidur jika haus</label>
+    <p style="margin:9px 0 0">Minum secara berkala sesuai rasa haus, aktivitas, cuaca, dan anjuran tenaga kesehatan.</p>
+  </section>
+
+  <section class="love-note">
+    <div class="small-heart" id="loveHeart" title="Tap me ♡">♡</div>
+    <h3>A little note from me</h3>
+    <p>
+      Jangan lupa jaga diri, ya.<br>
+      Makan yang cukup, minum air, dan istirahat.<br>
+      Kamu tidak harus selalu kuat setiap waktu.<br>
+      Pelan-pelan saja, yang penting kamu sehat.<br><br>
+      Kalau hari ini terasa berat, semoga besok<br>
+      ada lebih banyak alasan untuk tersenyum.<br>
+      <strong>You deserve to feel loved and cared for. ♡</strong>
+    </p>
+  </section>
+
+  <footer>
+    Made with love, just for you ♡<br>
+    Take care of yourself, always.
+  </footer>
+</main>
+<script>
+function spawnHeart(x,y){
+  const h=document.createElement("span");
+  h.className="floating-heart";
+  h.textContent="♡";
+  h.style.left=x+"px";
+  h.style.top=y+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),950);
+}
+document.querySelectorAll('.water input[type="checkbox"]').forEach(cb=>{
+  cb.addEventListener("change",function(){
+    this.parentElement.classList.toggle("checked",this.checked);
+    if(this.checked){
+      const r=this.getBoundingClientRect();
+      spawnHeart(r.left+8,r.top);
+    }
+  });
+});
+const lh=document.getElementById("loveHeart");
+if(lh){
+  lh.addEventListener("click",function(){
+    const r=this.getBoundingClientRect();
+    spawnHeart(r.left+r.width/2,r.top);
+    setTimeout(()=>spawnHeart(r.left+r.width/2+14,r.top+4),140);
+  });
+}
+</script>
+</body>
+</html>
